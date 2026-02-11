@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>O întrebare importantă ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d6d;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff1e4d;
+        }
+
+        #noBtn {
+            background-color: #ccc;
+            position: absolute;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ioana, vrei să fii Valentina mea? ❤️</h1>
+    <button id="yesBtn">Da 💖</button>
+    <button id="noBtn">Nu 🙈</button>
+    <div id="message"></div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    const funnyMessages = [
+        "Ești sigură? 😢",
+        "Sigur sigură? 🥺",
+        "Sigur sigur sigură? 😳",
+        "Chiar vrei să spui nu? 💔",
+        "Mai gândește-te puțin... ❤️",
+        "Promit că aduc flori! 🌹"
+    ];
+
+    let messageIndex = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        message.textContent = funnyMessages[messageIndex % funnyMessages.length];
+        messageIndex++;
+    });
+
+    noBtn.addEventListener("click", () => {
+        message.textContent = funnyMessages[messageIndex % funnyMessages.length];
+        messageIndex++;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff9a9e,#fad0c4);font-family:Arial;">
+                <div style="text-align:center;background:white;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+                    <h1 style="color:#ff4d6d;">Yeeee! 💖</h1>
+                    <p style="font-size:20px;">Abia aștept să fim Valentine împreună! 🌹✨</p>
+                </div>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
